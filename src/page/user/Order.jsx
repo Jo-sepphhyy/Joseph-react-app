@@ -1,0 +1,516 @@
+import React, { useState } from 'react';
+import PrimaryButton from '../../components/PrimaryButton';
+
+const Order = ({ car, onBack }) => {
+  const [formData, setFormData] = useState({
+    fullName: '',
+    email: '',
+    phone: '',
+    address: '',
+    carModel: car?.model || '',
+    color: 'white',
+    paymentMethod: 'credit',
+    testDrive: 'yes',
+    tradeIn: 'no',
+    financing: 'yes'
+  });
+
+  const [currentStep, setCurrentStep] = useState(1);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (currentStep < 3) {
+      nextStep();
+      return;
+    }
+    
+    // Final submission
+    setIsSubmitting(true);
+    
+    // Simulate API call
+    setTimeout(() => {
+      alert(`🎉 Order submitted successfully for ${formData.carModel}!\n\nWe will contact you within 24 hours at ${formData.email} to confirm your order and schedule delivery.`);
+      setIsSubmitting(false);
+      onBack();
+    }, 2000);
+  };
+
+  const nextStep = () => setCurrentStep(prev => Math.min(prev + 1, 3));
+  const prevStep = () => setCurrentStep(prev => Math.max(prev - 1, 1));
+
+  const colors = [
+    { value: 'white', name: 'Pearl White', class: 'bg-white border-2 border-gray-400 shadow-inner' },
+    { value: 'black', name: 'Midnight Black', class: 'bg-gray-900 border-2 border-gray-700' },
+    { value: 'red', name: 'Racing Red', class: 'bg-red-600 border-2 border-red-700' },
+    { value: 'blue', name: 'Deep Blue', class: 'bg-blue-600 border-2 border-blue-700' },
+    { value: 'silver', name: 'Metallic Silver', class: 'bg-gray-400 border-2 border-gray-500' },
+    { value: 'pink', name: 'Neon Pink', class: 'bg-pink-500 border-2 border-pink-600' }
+  ];
+
+  const carModels = [
+    "Nexus Hyper GT",
+    "Voltron Performance", 
+    "Aether Super Sport",
+    "Quantum Autonomous",
+    "Nova Performance SUV",
+    "Phantom Luxury GT",
+    "Apex Track Edition",
+    "Eon Autonomous SUV",
+    "Zenith Electric Coupe"
+  ];
+
+  const steps = [
+    { number: 1, title: 'Personal Info', icon: '👤' },
+    { number: 2, title: 'Vehicle Details', icon: '🚗' },
+    { number: 3, title: 'Review & Submit', icon: '📝' }
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-pink-900 relative overflow-hidden">
+      {/* Enhanced Background Elements */}
+      <div className="absolute inset-0">
+        <div className="absolute top-20 left-10 w-72 h-72 bg-gradient-to-r from-pink-500/30 to-rose-500/20 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div className="absolute bottom-32 right-16 w-96 h-96 bg-gradient-to-r from-purple-600/20 to-pink-600/30 rounded-full blur-3xl animate-float-delayed"></div>
+        <div className="absolute top-1/2 left-1/3 w-64 h-64 bg-gradient-to-r from-rose-600/20 to-pink-500/25 rounded-full blur-3xl animate-float-slow"></div>
+        
+        {/* Circuit Pattern */}
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_79px,rgba(255,42,109,0.03)_80px,transparent_81px),linear-gradient(transparent_79px,rgba(255,42,109,0.03)_80px,transparent_81px)] bg-[size:100px_100px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,black,transparent)]"></div>
+      </div>
+
+      {/* Enhanced Header */}
+      <nav className="bg-black/70 backdrop-blur-2xl shadow-2xl py-4 sm:py-6 px-4 sm:px-6 mb-6 sm:mb-8 border-b border-pink-500/30 relative z-10">
+        <div className="max-w-7xl mx-auto flex justify-center items-center">
+  <h1 className="text-2xl sm:text-3xl font-black text-white bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 bg-clip-text text-transparent animate-gradient-x tracking-tight">
+    CONFIGURE ORDER
+  </h1>
+</div>
+      </nav>
+
+      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
+        {/* Enhanced Progress Steps */}
+        <div className="bg-black/50 backdrop-blur-2xl rounded-2xl shadow-xl p-6 sm:p-8 mb-8 border border-pink-500/25 hover:border-pink-400/40 transition-all duration-500">
+          <div className="flex flex-col sm:flex-row justify-between items-center space-y-6 sm:space-y-0">
+            {steps.map((step, index) => (
+              <div key={step.number} className="flex items-center group">
+                <div className={`flex items-center justify-center w-12 h-12 rounded-2xl border-2 font-bold transition-all duration-500 backdrop-blur-2xl shadow-lg ${
+                  currentStep >= step.number
+                    ? 'bg-gradient-to-r from-pink-600 to-rose-600 text-white border-transparent shadow-pink-500/40 transform scale-110'
+                    : 'bg-black/40 text-gray-400 border-pink-500/30 group-hover:border-pink-400/50 group-hover:scale-105'
+                }`}>
+                  {currentStep >= step.number ? step.number : step.icon}
+                </div>
+                <div className="ml-4">
+                  <div className={`text-xs uppercase tracking-wider font-semibold ${
+                    currentStep >= step.number ? 'text-pink-400' : 'text-gray-500'
+                  }`}>
+                    Step {step.number}
+                  </div>
+                  <div className={`font-semibold text-sm sm:text-base ${
+                    currentStep >= step.number ? 'text-white' : 'text-gray-400'
+                  }`}>
+                    {step.title}
+                  </div>
+                </div>
+                {index < steps.length - 1 && (
+                  <div className={`hidden sm:block w-16 h-1 mx-6 transition-all duration-500 rounded-full ${
+                    currentStep > step.number 
+                      ? 'bg-gradient-to-r from-pink-600 to-rose-600' 
+                      : 'bg-gray-700 group-hover:bg-gray-600'
+                  }`}></div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Enhanced Selected Vehicle Banner */}
+        {car && (
+          <div className="bg-gradient-to-r from-pink-600/90 to-rose-600/90 backdrop-blur-2xl text-white rounded-2xl p-6 sm:p-8 mb-8 shadow-2xl border border-pink-400/30 relative overflow-hidden">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)]"></div>
+            <div className="relative z-10 flex flex-col sm:flex-row items-center justify-between text-center sm:text-left">
+              <div className="mb-4 sm:mb-0">
+                <h3 className="text-lg sm:text-xl font-semibold mb-2 flex items-center gap-2">
+                  <span className="text-2xl">🚀</span>
+                  Selected Vehicle
+                </h3>
+                <p className="text-pink-100 text-base sm:text-lg font-medium">{car.model}</p>
+              </div>
+              <div className="text-center sm:text-right">
+                <div className="text-2xl sm:text-3xl font-bold text-white drop-shadow-lg">{car.price}</div>
+                <div className="text-pink-100 text-sm font-light">Starting Price</div>
+              </div>
+            </div>
+          </div>
+        )}
+        
+        {/* Enhanced Form Container */}
+        <div className="bg-black/50 backdrop-blur-2xl rounded-2xl shadow-xl p-6 sm:p-8 border border-pink-500/25 hover:border-pink-400/40 transition-all duration-500">
+          <h2 className="text-2xl sm:text-3xl font-black text-white mb-8 text-center bg-gradient-to-r from-pink-400 to-rose-400 bg-clip-text text-transparent tracking-tight">
+            VEHICLE CONFIGURATION
+          </h2>
+          
+          <form onSubmit={handleSubmit} className="space-y-8">
+            {/* Step 1: Personal Information */}
+            {currentStep === 1 && (
+              <div className="space-y-8">
+                <div className="text-center mb-6">
+                  <h3 className="text-xl sm:text-2xl font-semibold text-white mb-2 flex items-center justify-center gap-3">
+                    <span className="text-2xl">👤</span>
+                    Personal Information
+                  </h3>
+                  <p className="text-gray-400 text-sm">Tell us about yourself</p>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="group">
+                    <label className="block text-sm font-medium text-pink-300 mb-3 group-hover:text-pink-200 transition-colors duration-300">
+                      Full Name *
+                    </label>
+                    <input
+                      type="text"
+                      name="fullName"
+                      value={formData.fullName}
+                      onChange={handleChange}
+                      required
+                      className="w-full px-4 py-3 border border-pink-500/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-500/50 focus:border-pink-500/40 transition-all duration-300 bg-black/40 backdrop-blur-2xl text-white placeholder-pink-300/60 hover:border-pink-400/50 shadow-xl"
+                      placeholder="Enter your full name"
+                    />
+                  </div>
+                  
+                  <div className="group">
+                    <label className="block text-sm font-medium text-pink-300 mb-3 group-hover:text-pink-200 transition-colors duration-300">
+                      Email Address *
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                      className="w-full px-4 py-3 border border-pink-500/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-500/50 focus:border-pink-500/40 transition-all duration-300 bg-black/40 backdrop-blur-2xl text-white placeholder-pink-300/60 hover:border-pink-400/50 shadow-xl"
+                      placeholder="Enter your email"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="group">
+                    <label className="block text-sm font-medium text-pink-300 mb-3 group-hover:text-pink-200 transition-colors duration-300">
+                      Phone Number *
+                    </label>
+                    <input
+                      type="tel"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      required
+                      className="w-full px-4 py-3 border border-pink-500/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-500/50 focus:border-pink-500/40 transition-all duration-300 bg-black/40 backdrop-blur-2xl text-white placeholder-pink-300/60 hover:border-pink-400/50 shadow-xl"
+                      placeholder="Enter your phone number"
+                    />
+                  </div>
+                  
+                  <div className="group">
+                    <label className="block text-sm font-medium text-pink-300 mb-3 group-hover:text-pink-200 transition-colors duration-300">
+                      Schedule Test Drive *
+                    </label>
+                    <select
+                      name="testDrive"
+                      value={formData.testDrive}
+                      onChange={handleChange}
+                      required
+                      className="w-full px-4 py-3 border border-pink-500/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-500/50 focus:border-pink-500/40 transition-all duration-300 bg-black/40 backdrop-blur-2xl text-white hover:border-pink-400/50 shadow-xl"
+                    >
+                      <option value="yes">Yes, I'd like a test drive</option>
+                      <option value="no">No, purchase only</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="group">
+                  <label className="block text-sm font-medium text-pink-300 mb-3 group-hover:text-pink-200 transition-colors duration-300">
+                    Delivery Address *
+                  </label>
+                  <textarea
+                    name="address"
+                    value={formData.address}
+                    onChange={handleChange}
+                    required
+                    rows="3"
+                    className="w-full px-4 py-3 border border-pink-500/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-500/50 focus:border-pink-500/40 transition-all duration-300 bg-black/40 backdrop-blur-2xl text-white placeholder-pink-300/60 hover:border-pink-400/50 resize-none shadow-xl"
+                    placeholder="Enter your complete address for delivery"
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* Step 2: Vehicle Details */}
+            {currentStep === 2 && (
+              <div className="space-y-8">
+                <div className="text-center mb-6">
+                  <h3 className="text-xl sm:text-2xl font-semibold text-white mb-2 flex items-center justify-center gap-3">
+                    <span className="text-2xl">🚀</span>
+                    Vehicle Configuration
+                  </h3>
+                  <p className="text-gray-400 text-sm">Customize your vehicle</p>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="group">
+                    <label className="block text-sm font-medium text-pink-300 mb-3 group-hover:text-pink-200 transition-colors duration-300">
+                      Car Model *
+                    </label>
+                    <select
+                      name="carModel"
+                      value={formData.carModel}
+                      onChange={handleChange}
+                      required
+                      className="w-full px-4 py-3 border border-pink-500/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-500/50 focus:border-pink-500/40 transition-all duration-300 bg-black/40 backdrop-blur-2xl text-white hover:border-pink-400/50 shadow-xl"
+                    >
+                      <option value="">Select a car model</option>
+                      {carModels.map(model => (
+                        <option key={model} value={model}>{model}</option>
+                      ))}
+                    </select>
+                  </div>
+                  
+                  <div className="group">
+                    <label className="block text-sm font-medium text-pink-300 mb-3 group-hover:text-pink-200 transition-colors duration-300">
+                      Trade-In Vehicle
+                    </label>
+                    <select
+                      name="tradeIn"
+                      value={formData.tradeIn}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 border border-pink-500/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-500/50 focus:border-pink-500/40 transition-all duration-300 bg-black/40 backdrop-blur-2xl text-white hover:border-pink-400/50 shadow-xl"
+                    >
+                      <option value="no">No trade-in</option>
+                      <option value="yes">Yes, I have a trade-in</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="group">
+                  <label className="block text-sm font-medium text-pink-300 mb-4 group-hover:text-pink-200 transition-colors duration-300">
+                    Select Color *
+                  </label>
+                  <div className="grid grid-cols-3 sm:grid-cols-6 gap-4">
+                    {colors.map(color => (
+                      <label key={color.value} className="flex flex-col items-center cursor-pointer group/color">
+                        <input
+                          type="radio"
+                          name="color"
+                          value={color.value}
+                          checked={formData.color === color.value}
+                          onChange={handleChange}
+                          className="hidden"
+                        />
+                        <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full transition-all duration-300 shadow-lg ${
+                          color.class
+                        } ${
+                          formData.color === color.value 
+                            ? 'border-pink-500 ring-4 ring-pink-500/40 scale-110' 
+                            : 'border-gray-600 group-hover/color:border-pink-400 group-hover/color:scale-105'
+                        }`}></div>
+                        <span className="mt-2 text-xs text-gray-400 text-center group-hover/color:text-pink-300 transition-colors duration-300 font-medium">
+                          {color.name.split(' ')[0]}
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="group">
+                  <label className="block text-sm font-medium text-pink-300 mb-3 group-hover:text-pink-200 transition-colors duration-300">
+                    Financing Options *
+                  </label>
+                  <select
+                    name="financing"
+                    value={formData.financing}
+                    onChange={handleChange}
+                    required
+                    className="w-full px-4 py-3 border border-pink-500/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-500/50 focus:border-pink-500/40 transition-all duration-300 bg-black/40 backdrop-blur-2xl text-white hover:border-pink-400/50 shadow-xl"
+                  >
+                    <option value="yes">Yes, I need financing</option>
+                    <option value="no">No, I'll pay cash</option>
+                    <option value="lease">I'm interested in leasing</option>
+                  </select>
+                </div>
+              </div>
+            )}
+
+            {/* Step 3: Review & Submit */}
+            {currentStep === 3 && (
+              <div className="space-y-8">
+                <div className="text-center mb-6">
+                  <h3 className="text-xl sm:text-2xl font-semibold text-white mb-2 flex items-center justify-center gap-3">
+                    <span className="text-2xl">⚡</span>
+                    Review Your Order
+                  </h3>
+                  <p className="text-gray-400 text-sm">Confirm your details before submitting</p>
+                </div>
+                
+                <div className="bg-black/40 backdrop-blur-2xl rounded-xl p-6 space-y-6 border border-pink-500/20 shadow-xl">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                      <h4 className="font-semibold text-pink-400 mb-3 flex items-center gap-2">
+                        <span>👤</span>
+                        Personal Info
+                      </h4>
+                      <div className="space-y-2">
+                        <p className="text-gray-300 text-sm">{formData.fullName}</p>
+                        <p className="text-gray-300 text-sm">{formData.email}</p>
+                        <p className="text-gray-300 text-sm">{formData.phone}</p>
+                      </div>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-pink-400 mb-3 flex items-center gap-2">
+                        <span>🚀</span>
+                        Vehicle
+                      </h4>
+                      <div className="space-y-2">
+                        <p className="text-gray-300 text-sm">{formData.carModel}</p>
+                        <p className="text-gray-300 text-sm capitalize">{formData.color} • {formData.testDrive === 'yes' ? 'Test Drive' : 'No Test Drive'}</p>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="border-t border-pink-500/20 pt-4">
+                    <h4 className="font-semibold text-pink-400 mb-3 flex items-center gap-2">
+                      <span>⚙️</span>
+                      Additional Options
+                    </h4>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+                      <p className="text-gray-300">Trade-in: <span className="text-pink-400">{formData.tradeIn === 'yes' ? 'Yes' : 'No'}</span></p>
+                      <p className="text-gray-300">Financing: <span className="text-pink-400 capitalize">{formData.financing}</span></p>
+                      <p className="text-gray-300">Payment: <span className="text-pink-400 capitalize">{formData.paymentMethod}</span></p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="group">
+                  <label className="block text-sm font-medium text-pink-300 mb-3 group-hover:text-pink-200 transition-colors duration-300">
+                    Payment Method *
+                  </label>
+                  <select
+                    name="paymentMethod"
+                    value={formData.paymentMethod}
+                    onChange={handleChange}
+                    required
+                    className="w-full px-4 py-3 border border-pink-500/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-500/50 focus:border-pink-500/40 transition-all duration-300 bg-black/40 backdrop-blur-2xl text-white hover:border-pink-400/50 shadow-xl"
+                  >
+                    <option value="credit">Credit Card</option>
+                    <option value="debit">Debit Card</option>
+                    <option value="bank">Bank Transfer</option>
+                    <option value="crypto">Cryptocurrency</option>
+                  </select>
+                </div>
+
+                <div className="bg-pink-900/40 backdrop-blur-2xl border border-pink-500/30 rounded-xl p-4 sm:p-6">
+                  <h4 className="font-semibold text-pink-400 mb-3 flex items-center gap-3">
+                    <span className="text-xl">🚀</span>
+                    Next Steps
+                  </h4>
+                  <p className="text-pink-300 text-sm leading-relaxed">
+                    After submitting, our sales team will contact you within 24 hours to confirm your order details, discuss financing options, and schedule delivery.
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* Enhanced Navigation Buttons */}
+            <div className="flex flex-col sm:flex-row justify-between pt-6 border-t border-pink-500/20 gap-4">
+              {currentStep > 1 ? (
+                <button
+                  type="button"
+                  onClick={prevStep}
+                  className="flex items-center justify-center gap-2 px-6 py-3 border border-pink-500/30 text-pink-400 rounded-xl hover:bg-black/60 hover:text-pink-300 hover:border-pink-400/50 transition-all duration-300 font-semibold text-base backdrop-blur-2xl hover:scale-105 shadow-xl order-2 sm:order-1"
+                >
+                  <span>←</span>
+                  Previous
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="flex items-center justify-center gap-2 px-6 py-3 border border-pink-500/30 text-pink-400 rounded-xl hover:bg-black/60 hover:text-pink-300 hover:border-pink-400/50 transition-all duration-300 font-semibold text-base backdrop-blur-2xl hover:scale-105 shadow-xl order-2 sm:order-1"
+                >
+                  <span>←</span>
+                  Cancel
+                </button>
+              )}
+              
+              {currentStep < 3 ? (
+                <button
+                  type="submit"
+                  className="bg-gradient-to-r from-pink-600 to-rose-600 text-white px-8 py-3 rounded-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 font-semibold text-base shadow-lg shadow-pink-500/40 backdrop-blur-2xl order-1 sm:order-2 mb-4 sm:mb-0 flex items-center justify-center gap-2 border border-pink-400/50"
+                >
+                  Continue
+                  <span>→</span>
+                </button>
+              ) : (
+                <div className="order-1 sm:order-2 mb-4 sm:mb-0">
+                  <PrimaryButton 
+                    label={isSubmitting ? "Submitting..." : "Submit Order"} 
+                    type="primary"
+                    disabled={isSubmitting}
+                    size="large"
+                    className="w-full sm:w-auto bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 shadow-lg shadow-pink-500/40 transform hover:scale-105 border border-pink-400/50"
+                  />
+                </div>
+              )}
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <style jsx>{`
+        @keyframes float {
+          0%, 100% { transform: translateY(0px) rotate(0deg); }
+          50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        @keyframes float-delayed {
+          0%, 100% { transform: translateY(0px) rotate(0deg); }
+          50% { transform: translateY(-25px) rotate(-180deg); }
+        }
+        @keyframes float-slow {
+          0%, 100% { transform: translateY(0px) scale(1); }
+          50% { transform: translateY(-15px) scale(1.05); }
+        }
+        @keyframes gradient-x {
+          0%, 100% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+        }
+        @keyframes pulse-slow {
+          0%, 100% { opacity: 0.3; }
+          50% { opacity: 0.6; }
+        }
+        .animate-float {
+          animation: float 8s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+          animation: float-delayed 10s ease-in-out infinite;
+        }
+        .animate-float-slow {
+          animation: float-slow 12s ease-in-out infinite;
+        }
+        .animate-gradient-x {
+          background-size: 200% 200%;
+          animation: gradient-x 3s ease infinite;
+        }
+        .animate-pulse-slow {
+          animation: pulse-slow 4s ease-in-out infinite;
+        }
+      `}</style>
+    </div>
+  );
+};
+
+export default Order;
